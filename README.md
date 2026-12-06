@@ -13,6 +13,7 @@ Make RuneLite's right-click menus your own with themes, colours, fonts and hover
 - Adjust corner radius, border, drop shadow and header visibility. Choose a fill, bar, outline, text or no hover effect.
 - Set **background opacity** and **hover opacity** separately to keep text readable over the game world.
 - Highlight actions such as Attack, colour targets by type, and choose how combat levels are coloured.
+- Apply the active theme to the tooltip from RuneLite's **Mouse Tooltips** plugin with **Theme Mouse Tooltips**, on by default.
 
 Classic is the default theme. Changes to a theme appear immediately; save a custom theme to keep them after restarting RuneLite.
 

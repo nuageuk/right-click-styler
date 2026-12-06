@@ -15,7 +15,7 @@ Classic is selected by default, and every built-in theme uses the RuneScape Bold
 Some settings belong to the selected theme and some apply everywhere:
 
 - **Colours**, **Style** and **Text** are part of a theme. Edits are live, but are only kept after you save the custom theme. Built-in edits must be kept with **Save as…**.
-- **Action highlights**, **Targets**, **Combat levels** and **Advanced** apply to every theme. These controls save automatically. A global colour is committed when its colour picker closes.
+- **Action highlights**, **Targets**, **Combat levels**, **Tooltips** and **Advanced** apply to every theme. These controls save automatically. A global colour is committed when its colour picker closes.
 
 Unsaved theme edits are temporary. They are lost if you discard them, close RuneLite, or switch RuneLite configuration profiles.
 
@@ -151,6 +151,12 @@ Choose **Reset Combat Colours to Defaults** to restore the Lower level, Same lev
 
 Combat-level mode takes precedence over target mode for the level portion. For example, Custom target colours can colour an NPC name while Custom combat colours independently colour its level. Action highlights affect only the action before the target.
 
+## Tooltips
+
+![The Tooltips section with Theme Mouse Tooltips enabled](images/settings/09-tooltips.png)
+
+**Theme Mouse Tooltips** styles the tooltip from RuneLite's **Mouse Tooltips** plugin, which must be enabled. It is on by default and follows the active theme. Other tooltips are left unstyled. The setting is also available on Right Click Styler's RuneLite configuration page.
+
 ## Advanced
 
 ![The Advanced section with text positioning, Show hit rows and Reset all settings](images/settings/08-advanced.png)
@@ -160,7 +166,7 @@ You will not normally need these controls.
 - **Text offset X**: sets the space between the menu edge and the text, from 0 to 20. The default is 3, and the same space is reserved on the right.
 - **Baseline nudge**: moves text up or down from -10 to 10. The default is 0.
 - **Show hit rows**: outlines each native row click area for alignment checking. This is a diagnostic control, off by default; leave it off for ordinary play.
-- **Reset all settings**: after confirmation, restores Action highlights, Targets, Combat levels and Advanced to their defaults, selects Classic and discards unsaved theme edits. Saved custom themes are preserved.
+- **Reset all settings**: after confirmation, restores Action highlights, Targets, Combat levels, Tooltips and Advanced to their defaults, selects Classic and discards unsaved theme edits. Saved custom themes are preserved.
 
 The menu keeps the game's native width and click areas. When text is wider than its available row or header space, the renderer fits it within that space. Narrow menus or large offsets may make the text appear compressed.
 

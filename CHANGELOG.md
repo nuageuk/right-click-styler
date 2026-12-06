@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0] — 2026-12-06
+
+### Added
+
+- A **Theme Mouse Tooltips** setting, which applies the active theme to the tooltip from RuneLite's **Mouse Tooltips** plugin. It is on by default, requires that plugin to be enabled and can be turned off under **Tooltips** in the sidebar.
+
 ## [1.1.2] — 2026-11-23
 
 ### Fixed
