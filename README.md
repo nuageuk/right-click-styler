@@ -1,6 +1,6 @@
 # Right Click Styler
 
-Make RuneLite's right-click menus your own with themes, colours, fonts and hover effects. Right Click Styler also styles nested menus while keeping the game's menu layout and interactions.
+Make RuneLite's right-click menus and mouse tooltips your own with themes, colours and fonts, plus hover effects for menus. Right Click Styler also styles nested menus while keeping the game's menu layout and interactions.
 
 | Without Right Click Styler | With Right Click Styler |
 | -------------------------- | ----------------------- |
@@ -13,7 +13,6 @@ Make RuneLite's right-click menus your own with themes, colours, fonts and hover
 - Adjust corner radius, border, drop shadow and header visibility. Choose a fill, bar, outline, text or no hover effect.
 - Set **background opacity** and **hover opacity** separately to keep text readable over the game world.
 - Highlight actions such as Attack, colour targets by type, and choose how combat levels are coloured.
-- Apply the active theme to the tooltip from RuneLite's **Mouse Tooltips** plugin with **Theme Mouse Tooltips**, on by default.
 
 Classic is the default theme. Changes to a theme appear immediately; save a custom theme to keep them after restarting RuneLite.
 
@@ -31,11 +30,20 @@ The plugin styles parent and child right-click menus, including the Menu Entry S
 
 See the [settings guide](docs/GUIDE.md) for the scrollable menu example and detailed controls.
 
+## Mouse tooltips
+
+Right Click Styler applies the active theme to the tooltip from RuneLite's **Mouse Tooltips** plugin, including your action highlights, target colours and combat-level settings.
+
+![A themed Attack Guard mouse tooltip in game, with custom action, target and combat-level colours](docs/images/styled-tooltip.png)
+
+Make sure **Mouse Tooltips** is enabled in RuneLite. Theming is on by default and can be turned off with **Theme Mouse Tooltips** in the sidebar's **Tooltips** section. Other tooltips are left unstyled. See the [settings guide](docs/GUIDE.md#tooltips) for which settings apply.
+
 ## Installation and setup
 
 1. In RuneLite, open the Plugin Hub, search for **Right Click Styler** and install it.
 2. Open the Right Click Styler sidebar panel and select a built-in theme.
 3. Expand a section to change its appearance. Use **Save as…** to keep edits to a built-in theme as a custom theme; use **Save** for later edits to that custom theme.
+4. For themed mouse tooltips, make sure RuneLite's **Mouse Tooltips** plugin is enabled.
 
 The **Show sidebar button** setting is in Right Click Styler's normal RuneLite configuration page. You can restore the button there if you hide it.
 
@@ -51,7 +59,7 @@ See the [changelog](CHANGELOG.md) for release history.
 
 ## Integrations
 
-[Plugin messages](PLUGIN_MESSAGES.md) let other overlays optionally follow the active menu style.
+Compatible overlays, such as Improved Right-Clicks, can optionally follow the active menu style. Right Click Styler works without them. See [Plugin messages](PLUGIN_MESSAGES.md) for how the integration works.
 
 ## License
 

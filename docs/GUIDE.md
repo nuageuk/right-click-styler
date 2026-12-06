@@ -1,6 +1,6 @@
 # Settings guide
 
-Most appearance settings are in the Right Click Styler panel in the RuneLite sidebar. Sidebar visibility is controlled from Right Click Styler's normal RuneLite configuration page.
+Right Click Styler styles right-click menus and the tooltip from RuneLite's Mouse Tooltips plugin. Most appearance settings are in the Right Click Styler panel in the RuneLite sidebar. Sidebar visibility is controlled from Right Click Styler's normal RuneLite configuration page.
 
 Classic is selected by default, and every built-in theme uses the RuneScape Bold font by default. The screenshots below show one configured theme; their colour values are examples, not factory defaults.
 
@@ -8,7 +8,7 @@ Classic is selected by default, and every built-in theme uses the RuneScape Bold
 
 1. Click the Right Click Styler button in the RuneLite sidebar.
 2. Select Dark, Midnight, Light, Glass or Classic from the theme list.
-3. Click an orange section heading to expand it, then adjust the controls. Changes appear immediately in the preview and in game.
+3. Click an orange section heading to expand or collapse it, then adjust the controls. Appearance changes apply immediately.
 4. To keep changes made to a built-in theme, click **Save as…**, enter a name and create a custom theme.
 5. Use **Save** when you later edit that custom theme.
 
@@ -17,7 +17,7 @@ Some settings belong to the selected theme and some apply everywhere:
 - **Colours**, **Style** and **Text** are part of a theme. Edits are live, but are only kept after you save the custom theme. Built-in edits must be kept with **Save as…**.
 - **Action highlights**, **Targets**, **Combat levels**, **Tooltips** and **Advanced** apply to every theme. These controls save automatically. A global colour is committed when its colour picker closes.
 
-Unsaved theme edits are temporary. They are lost if you discard them, close RuneLite, or switch RuneLite configuration profiles.
+Unsaved theme edits are temporary. They are lost if you discard them, disable Right Click Styler and enable it again, close RuneLite, or switch RuneLite configuration profiles.
 
 ## Preview and theme management
 
@@ -25,7 +25,7 @@ Unsaved theme edits are temporary. They are lost if you discard them, close Rune
 
 ### Preview
 
-The preview at the top shows a sample menu drawn with the current theme and settings. Move the mouse over it to see the hover style. When you are logged in, it uses your combat level for the sample combat-level colours.
+The preview at the top shows a sample menu drawn with the current theme and settings. It does not show a sample tooltip. Move the mouse over it to see the hover style. When you are logged in, it uses your combat level for the sample combat-level colours.
 
 ### Themes
 
@@ -155,7 +155,24 @@ Combat-level mode takes precedence over target mode for the level portion. For e
 
 ![The Tooltips section with Theme Mouse Tooltips enabled](images/settings/09-tooltips.png)
 
-**Theme Mouse Tooltips** styles the tooltip from RuneLite's **Mouse Tooltips** plugin, which must be enabled. It is on by default and follows the active theme. Other tooltips are left unstyled. The setting is also available on Right Click Styler's RuneLite configuration page.
+**Theme Mouse Tooltips** styles the tooltip from RuneLite's **Mouse Tooltips** plugin, which must be enabled. It is on by default and follows the active theme, including unsaved edits. Other tooltips are left unstyled.
+
+It is a single setting for the whole RuneLite profile. It is not saved with individual themes or included in theme exports.
+
+![A themed Attack Guard mouse tooltip in game, with custom action, target and combat-level colours](images/styled-tooltip.png)
+
+These settings affect mouse tooltips:
+
+- **Colours**: Background, Border and Option text. Accent, Hover, Header and Header text are not used.
+- **Style**: Corner radius, Background opacity and Border.
+- **Text**: Font, Font size (Sans and Serif only) and Text shadow.
+- **Action highlights**: Enabled, Bold and the rules.
+- **Targets** and **Combat levels**: the selected modes and their colours.
+- **Advanced**: Text offset X and Baseline nudge.
+
+Menu headers, hover opacity, hover styles and drop shadows do not apply to tooltips, and neither does **Show hit rows**. The tooltip's width follows its text. The theme's font and background replace RuneLite's own tooltip font and overlay background colour for this tooltip.
+
+RuneLite still controls where the tooltip appears and when it is shown, including through its own tooltip position and Mouse Tooltips settings.
 
 ## Advanced
 
@@ -184,9 +201,9 @@ If a theme disappears after a profile switch, switch back to the profile where i
 
 Use **Show sidebar button** to hide or restore the Right Click Styler sidebar button. It is enabled by default. If the button is missing, open Right Click Styler in RuneLite's normal configuration panel and enable this setting. **Back** returns to RuneLite's plugin list.
 
-The **Reset** button shown here restores Right Click Styler's configuration defaults, selects Classic and restores the sidebar button. Saved custom themes are preserved.
+The **Reset** button shown here restores Right Click Styler's configuration defaults, selects Classic, restores the sidebar button and turns mouse tooltip theming on. Saved custom themes are preserved.
 
-The sidebar's **Advanced > Reset all settings** also restores visual defaults and Classic while preserving saved custom themes, but it does not change sidebar visibility.
+The sidebar's **Advanced > Reset all settings** also restores visual defaults and Classic while preserving saved custom themes. It also turns mouse tooltip theming on, but does not change sidebar visibility.
 
 ## Compatibility and limitations
 
@@ -194,7 +211,7 @@ The sidebar's **Advanced > Reset all settings** also restores visual defaults an
 - Scrollable parent menus and child submenus can be styled when the native framebuffer draw and menu layout can be verified. Ambiguous or unsupported frames keep the normal game appearance.
 - Right Click Styler preserves the game's menu width, row positions and click regions. It changes appearance only.
 - A failed final submenu draw uses native rendering for the remainder of that menu opening; a new opening retries. A failed ordinary-menu render uses native rendering until the plugin is restarted. In rare cases, a menu change after native drawing has been consumed can leave one frame without a visible menu.
-- Ground-item icons inserted into context menus by other plugins are not currently reproduced by the styled renderer. Menu geometry and selection remain native.
+- Ground-item icons added by compatible plugins are shown in styled menus and submenus. Other third-party menu additions may not be reproduced.
 - Exceptionally large menus may reduce FPS while open. Normal-sized menus showed no measurable FPS difference in live Windows testing.
 - Sidebar controls such as the **More** chevron and the rule-removal cross are drawn rather than taken from Unicode font glyphs. This has been verified on Windows; confirmation on macOS is pending.
 
@@ -220,6 +237,15 @@ A submenu or scrollable menu can temporarily use the normal appearance when its 
 
 Open Interface Styles, turn off **High detail menu** and set **Menu alpha** to 255. Interface Styles can stay enabled with those compatible settings.
 
+### Mouse tooltips are not styled
+
+1. Check that RuneLite's **Mouse Tooltips** plugin and Right Click Styler are both enabled.
+2. Check that **Theme Mouse Tooltips** is on in the sidebar's **Tooltips** section.
+3. If no tooltip appears at all, check the Mouse Tooltips plugin's own settings. Some actions, such as **Walk here**, do not have a tooltip.
+4. If a tooltip failed to draw, theming stays off until Right Click Styler is restarted. Disable it and enable it again, saving any theme edits first.
+
+Tooltips from other sources are not styled.
+
 ### The sidebar button disappeared
 
 Open Right Click Styler in RuneLite's normal configuration panel and enable **Show sidebar button**.
@@ -238,4 +264,4 @@ Custom themes are profile-specific. Switch back to the original RuneLite profile
 
 ### Resetting the plugin
 
-Both **Advanced > Reset all settings** in the sidebar and RuneLite's normal **Reset** restore defaults and Classic while preserving saved custom themes. RuneLite's Reset also restores the sidebar button.
+Both **Advanced > Reset all settings** in the sidebar and RuneLite's normal **Reset** restore defaults, including mouse tooltip theming, and select Classic while preserving saved custom themes. RuneLite's Reset also restores the sidebar button.

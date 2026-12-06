@@ -6,9 +6,8 @@ import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 
 /**
- * Every item but the sidebar button and mouse tooltip toggles is hidden; the sidebar panel is the
- * editor. The sidebar button toggle has to live here, since turning it off hides the panel.
- * Per-theme settings live on {@link Theme}.
+ * Every item but the sidebar button toggle is hidden; the sidebar panel is the editor. That toggle
+ * has to live here, since turning it off hides the panel. Per-theme settings live on {@link Theme}.
  */
 @ConfigGroup(RightClickStylerConfig.GROUP)
 public interface RightClickStylerConfig extends Config
@@ -47,11 +46,7 @@ public interface RightClickStylerConfig extends Config
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = KEY_THEME_MOUSE_TOOLTIPS,
-		name = "Theme Mouse Tooltips",
-		description = "Requires RuneLite's Mouse Tooltips plugin"
-	)
+	@ConfigItem(keyName = KEY_THEME_MOUSE_TOOLTIPS, name = "", description = "", hidden = true)
 	default boolean themeMouseTooltips()
 	{
 		return true;

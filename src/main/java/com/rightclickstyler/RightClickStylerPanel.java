@@ -241,7 +241,6 @@ class RightClickStylerPanel extends PluginPanel
 	private final List<EditableRule> rules = new ArrayList<>();
 
 	private JSpinner fontSizeSpinner;
-	private JCheckBox mouseTooltipsCheckBox;
 	private boolean refreshing;
 	private long profileRevision;
 
@@ -313,12 +312,6 @@ class RightClickStylerPanel extends PluginPanel
 			refreshing = false;
 		}
 		refresh();
-	}
-
-	/** Follows a change made in RuneLite's configuration panel. EDT only. */
-	void refreshMouseTooltipsToggle()
-	{
-		mouseTooltipsCheckBox.setSelected(config.themeMouseTooltips());
 	}
 
 	private static JLabel buildInterfaceStylesWarning()
@@ -837,7 +830,7 @@ class RightClickStylerPanel extends PluginPanel
 	{
 		CollapsibleSection section = new CollapsibleSection("Tooltips", "Theme RuneLite's mouse tooltips", false);
 
-		mouseTooltipsCheckBox = globalCheckBox(config::themeMouseTooltips, RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS);
+		JCheckBox mouseTooltipsCheckBox = globalCheckBox(config::themeMouseTooltips, RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS);
 		mouseTooltipsCheckBox.setToolTipText("Requires RuneLite's Mouse Tooltips plugin");
 		section.addRow(row("Theme Mouse Tooltips", mouseTooltipsCheckBox));
 

@@ -244,16 +244,6 @@ public class RightClickStylerPlugin extends Plugin
 			updateSidebarButton();
 			return;
 		}
-		if (RightClickStylerConfig.GROUP.equals(event.getGroup())
-			&& RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS.equals(event.getKey()))
-		{
-			RightClickStylerPanel current = panel;
-			if (current != null)
-			{
-				SwingUtilities.invokeLater(current::refreshMouseTooltipsToggle);
-			}
-			return;
-		}
 		if ((INTERFACE_STYLES_GROUP.equals(event.getGroup())
 			&& (HD_MENU_KEY.equals(event.getKey()) || MENU_ALPHA_KEY.equals(event.getKey())))
 			|| (RuneLiteConfig.GROUP_NAME.equals(event.getGroup()) && INTERFACE_STYLES_PLUGIN_KEY.equals(event.getKey())))
