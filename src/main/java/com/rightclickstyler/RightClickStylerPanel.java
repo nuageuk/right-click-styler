@@ -193,7 +193,8 @@ class RightClickStylerPanel extends PluginPanel
 		RightClickStylerConfig.KEY_HIGHER_LEVEL_COLOUR,
 		RightClickStylerConfig.KEY_TEXT_OFFSET_X,
 		RightClickStylerConfig.KEY_BASELINE_NUDGE,
-		RightClickStylerConfig.KEY_SHOW_HIT_ROWS
+		RightClickStylerConfig.KEY_SHOW_HIT_ROWS,
+		RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS
 	};
 	private static final String[] TARGET_COLOUR_KEYS = {
 		RightClickStylerConfig.KEY_NPC_COLOUR,
@@ -240,6 +241,7 @@ class RightClickStylerPanel extends PluginPanel
 	private final List<EditableRule> rules = new ArrayList<>();
 
 	private JSpinner fontSizeSpinner;
+	private JCheckBox mouseTooltipsCheckBox;
 	private boolean refreshing;
 	private long profileRevision;
 
@@ -264,6 +266,7 @@ class RightClickStylerPanel extends PluginPanel
 		add(buildHighlightsSection());
 		add(buildTargetsSection());
 		add(buildLevelsSection());
+		add(buildTooltipsSection());
 		add(buildAdvancedSection());
 
 		refresh();
@@ -310,6 +313,12 @@ class RightClickStylerPanel extends PluginPanel
 			refreshing = false;
 		}
 		refresh();
+	}
+
+	/** Follows a change made in RuneLite's configuration panel. EDT only. */
+	void refreshMouseTooltipsToggle()
+	{
+		mouseTooltipsCheckBox.setSelected(config.themeMouseTooltips());
 	}
 
 	private static JLabel buildInterfaceStylesWarning()
@@ -821,6 +830,17 @@ class RightClickStylerPanel extends PluginPanel
 		section.addRow(row("Same level", same));
 		section.addRow(row("Higher level", higher));
 		section.addRow(reset);
+		return section;
+	}
+
+	private CollapsibleSection buildTooltipsSection()
+	{
+		CollapsibleSection section = new CollapsibleSection("Tooltips", "Theme RuneLite's mouse tooltips", false);
+
+		mouseTooltipsCheckBox = globalCheckBox(config::themeMouseTooltips, RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS);
+		mouseTooltipsCheckBox.setToolTipText("Requires RuneLite's Mouse Tooltips plugin");
+		section.addRow(row("Theme Mouse Tooltips", mouseTooltipsCheckBox));
+
 		return section;
 	}
 

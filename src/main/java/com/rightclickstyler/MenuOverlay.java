@@ -1344,7 +1344,7 @@ class MenuOverlay extends Overlay
 			? parentKind : own;
 	}
 
-	private static void fillRows(MenuEntry[] entries, boolean[] childFlags,
+	static void fillRows(MenuEntry[] entries, boolean[] childFlags,
 		boolean[] childOpensLeft,
 		List<MenuRenderer.Row> rows, List<MenuRenderer.Row> rowPool,
 		MenuRenderer.TargetKind parentKind, String parentPlainTarget,

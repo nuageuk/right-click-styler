@@ -56,6 +56,9 @@ public class RightClickStylerPlugin extends Plugin
 	private MenuOverlay menuOverlay;
 
 	@Inject
+	private MouseTooltipOverlay mouseTooltipOverlay;
+
+	@Inject
 	private ConfigManager configManager;
 
 	@Inject
@@ -102,6 +105,8 @@ public class RightClickStylerPlugin extends Plugin
 
 		menuOverlay.resetFailure();
 		overlayManager.add(menuOverlay);
+		mouseTooltipOverlay.resetFailure();
+		overlayManager.add(mouseTooltipOverlay);
 
 		updateInterfaceStylesWarning();
 		running = true;
@@ -115,6 +120,7 @@ public class RightClickStylerPlugin extends Plugin
 		stylePublisher.stop();
 		menuOverlay.clearPrepared();
 		overlayManager.remove(menuOverlay);
+		overlayManager.remove(mouseTooltipOverlay);
 		if (navigationButton != null)
 		{
 			clientToolbar.removeNavigation(navigationButton);
@@ -236,6 +242,16 @@ public class RightClickStylerPlugin extends Plugin
 			&& RightClickStylerConfig.KEY_SHOW_SIDEBAR_BUTTON.equals(event.getKey()))
 		{
 			updateSidebarButton();
+			return;
+		}
+		if (RightClickStylerConfig.GROUP.equals(event.getGroup())
+			&& RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS.equals(event.getKey()))
+		{
+			RightClickStylerPanel current = panel;
+			if (current != null)
+			{
+				SwingUtilities.invokeLater(current::refreshMouseTooltipsToggle);
+			}
 			return;
 		}
 		if ((INTERFACE_STYLES_GROUP.equals(event.getGroup())

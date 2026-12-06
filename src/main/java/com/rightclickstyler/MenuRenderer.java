@@ -1,9 +1,11 @@
 package com.rightclickstyler;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Shape;
@@ -48,6 +50,7 @@ final class MenuRenderer
 	// The game's own menu geometry. Its click rows use these, so ours must too.
 	static final int HEADER_HEIGHT = 19;
 	static final int ROW_HEIGHT = 15;
+	private static final int TOOLTIP_HEIGHT = ROW_HEIGHT + 4;
 
 	private static final String HEADER_TEXT = "Choose Option";
 	private static final Color DEFAULT_TAG_COLOUR = Color.YELLOW;
@@ -159,6 +162,41 @@ final class MenuRenderer
 			targetColours.load(config, localCombatLevel);
 			renderMenu(g, config, rows, bounds, hoverIndex, headerText, headerKind,
 				headerSourceKind, scrollRows);
+		}
+		finally
+		{
+			g.dispose();
+		}
+	}
+
+	/**
+	 * Draws one row in a themed box sized to fit it, without a drop shadow.
+	 *
+	 * @return the box's size
+	 */
+	Dimension renderTooltip(Graphics2D graphics, Client client, Theme theme, RightClickStylerConfig config,
+		Row row, Point location, int localCombatLevel)
+	{
+		Graphics2D g = (Graphics2D) graphics.create();
+		try
+		{
+			prepare(g, client, theme, config);
+			targetColours.load(config, localCombatLevel);
+			int width = textOffsetX + layoutRow(null, row, 0, 0, Integer.MAX_VALUE, false)
+				+ Math.max(TEXT_EDGE_PADDING, textOffsetX) + TEXT_SHADOW_OFFSET;
+			Rectangle box = new Rectangle(location.x, location.y, width, TOOLTIP_HEIGHT);
+			Shape shape = menuShape(box);
+			g.setColor(bgColour);
+			g.fill(shape);
+
+			Shape previousClip = g.getClip();
+			g.clip(shape);
+			layoutRow(g, row, box.x + textOffsetX,
+				box.y + centreOffset(TOOLTIP_HEIGHT, Limits.baselineNudge(config)), box.x + width, false);
+			g.setClip(previousClip);
+
+			drawBorder(g, box);
+			return box.getSize();
 		}
 		finally
 		{
