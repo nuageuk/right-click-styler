@@ -117,6 +117,8 @@ final class MenuRenderer
 	private boolean boldHighlights;
 	private boolean hideLevel;
 	private int textOffsetX;
+	private Theme tooltipSource;
+	private Theme tooltipTheme;
 	// Vertical extents, relative to the baseline, of the glyphs set above for the fonts in use.
 	private Font bandFont;
 	private Font bandHighlightFont;
@@ -193,7 +195,7 @@ final class MenuRenderer
 		Graphics2D g = (Graphics2D) graphics.create();
 		try
 		{
-			prepare(g, client, theme, config);
+			prepare(g, client, tooltipTheme(theme, config), config, config.tooltipFont().choice == null);
 			targetColours.load(config, localCombatLevel);
 			int width = textOffsetX + layoutRow(null, row, 0, 0, Integer.MAX_VALUE, false)
 				+ Math.max(TEXT_EDGE_PADDING, textOffsetX) + TEXT_SHADOW_OFFSET;
@@ -285,7 +287,38 @@ final class MenuRenderer
 		}
 	}
 
+	/**
+	 * The theme with the Mouse Tooltip font applied, or the theme itself when it follows the menu.
+	 * Kept until an input changes, so {@link #prepare} sees one theme object and rebuilds its fonts
+	 * only when the font does.
+	 */
+	private Theme tooltipTheme(Theme theme, RightClickStylerConfig config)
+	{
+		FontChoice choice = config.tooltipFont().choice;
+		if (choice == null)
+		{
+			return theme;
+		}
+		int size = Limits.tooltipFontSize(config);
+		if (tooltipSource != theme || tooltipTheme.font != choice || tooltipTheme.fontSize != size)
+		{
+			tooltipSource = theme;
+			tooltipTheme = theme.withFont(choice).withFontSize(size);
+		}
+		return tooltipTheme;
+	}
+
 	private void prepare(Graphics2D graphics, Client client, Theme theme, RightClickStylerConfig config)
+	{
+		prepare(graphics, client, theme, config, true);
+	}
+
+	/**
+	 * @param highlightsMayBold false when an explicitly chosen font must also be used for highlighted
+	 * actions, which then keep their colour but not the bold face
+	 */
+	private void prepare(Graphics2D graphics, Client client, Theme theme, RightClickStylerConfig config,
+		boolean highlightsMayBold)
 	{
 		boolean themeChanged = theme != this.theme;
 		if (themeChanged)
@@ -317,7 +350,7 @@ final class MenuRenderer
 		metrics = graphics.getFontMetrics(font);
 
 		boolean highlights = config.highlightsEnabled();
-		boolean bold = highlights && config.highlightsBold();
+		boolean bold = highlights && config.highlightsBold() && highlightsMayBold;
 		Map<String, Color> newRules = highlights ? rules(config.highlightRules()) : Collections.emptyMap();
 		boolean hide = config.combatLevelMode() == CombatLevelMode.HIDE;
 		int offset = Limits.textOffsetX(config);

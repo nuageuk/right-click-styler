@@ -158,6 +158,10 @@ public class ReleasedUpgradeCompatibilityTest
 		released.put("baselineNudge", 0);
 		released.put("showHitRows", false);
 		released.put("themeMouseTooltips", true);
+		// Added in v1.3.0. Absent from every earlier profile, so each must default to the old behaviour.
+		Map<String, Object> expected = new LinkedHashMap<>(released);
+		expected.put("tooltipFont", TooltipFont.SAME_AS_MENU);
+		expected.put("tooltipFontSize", 12);
 
 		RightClickStylerConfig defaults = RuneLiteProfileStore.empty("fresh").config();
 		Map<String, Object> current = new LinkedHashMap<>();
@@ -178,11 +182,11 @@ public class ReleasedUpgradeCompatibilityTest
 				{
 					assertTrue("the sidebar is its only editor", item.hidden());
 				}
-				assertEquals(item.keyName(), released.get(item.keyName()) == null ? null
-					: unboxed(released.get(item.keyName()).getClass()), unboxed(method.getReturnType()));
+				assertEquals(item.keyName(), expected.get(item.keyName()) == null ? null
+					: unboxed(expected.get(item.keyName()).getClass()), unboxed(method.getReturnType()));
 			}
 		}
-		assertEquals(new TreeMap<>(released), new TreeMap<>(current));
+		assertEquals(new TreeMap<>(expected), new TreeMap<>(current));
 		assertFalse("saved themes must stay outside RuneLite's annotated reset",
 			current.containsKey(RightClickStylerConfig.KEY_USER_THEMES));
 	}

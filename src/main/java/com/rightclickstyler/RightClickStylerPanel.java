@@ -194,7 +194,9 @@ class RightClickStylerPanel extends PluginPanel
 		RightClickStylerConfig.KEY_TEXT_OFFSET_X,
 		RightClickStylerConfig.KEY_BASELINE_NUDGE,
 		RightClickStylerConfig.KEY_SHOW_HIT_ROWS,
-		RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS
+		RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS,
+		RightClickStylerConfig.KEY_TOOLTIP_FONT,
+		RightClickStylerConfig.KEY_TOOLTIP_FONT_SIZE
 	};
 	private static final String[] TARGET_COLOUR_KEYS = {
 		RightClickStylerConfig.KEY_NPC_COLOUR,
@@ -833,6 +835,34 @@ class RightClickStylerPanel extends PluginPanel
 		JCheckBox mouseTooltipsCheckBox = globalCheckBox(config::themeMouseTooltips, RightClickStylerConfig.KEY_THEME_MOUSE_TOOLTIPS);
 		mouseTooltipsCheckBox.setToolTipText("Requires RuneLite's Mouse Tooltips plugin");
 		section.addRow(row("Theme Mouse Tooltips", mouseTooltipsCheckBox));
+
+		JSpinner sizeSpinner = globalIntSpinner(() -> Limits.tooltipFontSize(config),
+			Limits.MIN_FONT_SIZE, Limits.MAX_FONT_SIZE, RightClickStylerConfig.KEY_TOOLTIP_FONT_SIZE);
+		JComboBox<TooltipFont> fontCombo = new JComboBox<>(TooltipFont.values());
+		fontCombo.setRenderer(new TitleCaseListCellRenderer());
+		fontCombo.setToolTipText("Same as menu follows the active theme's font");
+		Runnable updateSize = () ->
+		{
+			FontChoice choice = ((TooltipFont) fontCombo.getSelectedItem()).choice;
+			sizeSpinner.setEnabled(choice != null && choice.isScalable());
+		};
+		fontCombo.setSelectedItem(config.tooltipFont());
+		updateSize.run();
+		fontCombo.addActionListener(e ->
+		{
+			if (!refreshing)
+			{
+				setGlobal(RightClickStylerConfig.KEY_TOOLTIP_FONT, fontCombo.getSelectedItem());
+			}
+			updateSize.run();
+		});
+		globalControlRefreshers.add(() ->
+		{
+			fontCombo.setSelectedItem(config.tooltipFont());
+			updateSize.run();
+		});
+		section.addRow(row("Font", fontCombo));
+		section.addRow(row("Font size", "Applies to the Sans and Serif fonts only", sizeSpinner));
 
 		return section;
 	}
