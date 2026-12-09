@@ -9,6 +9,7 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Shape;
+import java.awt.font.FontRenderContext;
 import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import java.util.AbstractMap;
@@ -51,6 +52,10 @@ final class MenuRenderer
 	static final int HEADER_HEIGHT = 19;
 	static final int ROW_HEIGHT = 15;
 	private static final int TOOLTIP_HEIGHT = ROW_HEIGHT + 4;
+	// Flat-bottomed capitals, digits and ascenders, which sit on the baseline in every font choice.
+	// The visible text is centred on their extent; descenders and brackets only have to stay inside.
+	private static final String TEXT_BAND_GLYPHS = "EHIZdhklxz0123456789";
+	private static final String TEXT_INK_GLYPHS = TEXT_BAND_GLYPHS + "gjpqy()[]";
 
 	private static final String HEADER_TEXT = "Choose Option";
 	private static final Color DEFAULT_TAG_COLOUR = Color.YELLOW;
@@ -112,6 +117,14 @@ final class MenuRenderer
 	private boolean boldHighlights;
 	private boolean hideLevel;
 	private int textOffsetX;
+	// Vertical extents, relative to the baseline, of the glyphs set above for the fonts in use.
+	private Font bandFont;
+	private Font bandHighlightFont;
+	private FontRenderContext bandContext;
+	private int bandTop;
+	private int bandBottom;
+	private int inkTop;
+	private int inkBottom;
 	/**
 	 * @param client null when not on the client thread; {@code <img>} tags are then skipped
 	 * @param localCombatLevel used to colour combat levels in Custom mode
@@ -184,15 +197,25 @@ final class MenuRenderer
 			targetColours.load(config, localCombatLevel);
 			int width = textOffsetX + layoutRow(null, row, 0, 0, Integer.MAX_VALUE, false)
 				+ Math.max(TEXT_EDGE_PADDING, textOffsetX) + TEXT_SHADOW_OFFSET;
-			Rectangle box = new Rectangle(location.x, location.y, width, TOOLTIP_HEIGHT);
+			measureGlyphBands(g);
+			int shadow = theme.textShadow ? TEXT_SHADOW_OFFSET : 0;
+			int top = Math.min(inkTop, rowHasIcon(row) ? -Math.max(metrics.getAscent(), highlightMetrics.getAscent()) : 0);
+			int height = TOOLTIP_HEIGHT;
+			// Centre the visible text, growing the box only when a glyph, icon or shadow would not fit.
+			int baseline = centredBaseline(height);
+			while ((baseline + top < 0 || baseline + inkBottom + shadow > height))
+			{
+				baseline = centredBaseline(++height);
+			}
+			Rectangle box = new Rectangle(location.x, location.y, width, height);
 			Shape shape = menuShape(box);
 			g.setColor(bgColour);
 			g.fill(shape);
 
 			Shape previousClip = g.getClip();
 			g.clip(shape);
-			layoutRow(g, row, box.x + textOffsetX,
-				box.y + centreOffset(TOOLTIP_HEIGHT, Limits.baselineNudge(config)), box.x + width, false);
+			layoutRow(g, row, box.x + textOffsetX, box.y + baseline + Limits.baselineNudge(config),
+				box.x + width, false);
 			g.setClip(previousClip);
 
 			drawBorder(g, box);
@@ -201,6 +224,64 @@ final class MenuRenderer
 		finally
 		{
 			g.dispose();
+		}
+	}
+
+	private int centredBaseline(int boxHeight)
+	{
+		return (boxHeight - (bandBottom - bandTop)) / 2 - bandTop;
+	}
+
+	private boolean rowHasIcon(Row row)
+	{
+		for (Run run : optionSegments(row.option).runs)
+		{
+			if (run.iconIndex >= 0 && modIcon(run.iconIndex) != null)
+			{
+				return true;
+			}
+		}
+		if (row.target != null)
+		{
+			for (Run run : targetRuns(row.target))
+			{
+				if (run.iconIndex >= 0 && modIcon(run.iconIndex) != null)
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Measures the fixed glyph sets rather than the row's own text, so the baseline stays put as
+	 * the tooltip's content changes. Only remeasured when the fonts or rendering context change.
+	 */
+	private void measureGlyphBands(Graphics2D graphics)
+	{
+		FontRenderContext context = graphics.getFontRenderContext();
+		Font regular = metrics.getFont();
+		Font highlight = highlightMetrics.getFont();
+		if (regular.equals(bandFont) && highlight.equals(bandHighlightFont) && context.equals(bandContext))
+		{
+			return;
+		}
+		bandFont = regular;
+		bandHighlightFont = highlight;
+		bandContext = context;
+		bandTop = Integer.MAX_VALUE;
+		inkTop = Integer.MAX_VALUE;
+		bandBottom = Integer.MIN_VALUE;
+		inkBottom = Integer.MIN_VALUE;
+		for (Font f : new Font[]{regular, highlight})
+		{
+			Rectangle band = f.createGlyphVector(context, TEXT_BAND_GLYPHS).getPixelBounds(context, 0, 0);
+			Rectangle ink = f.createGlyphVector(context, TEXT_INK_GLYPHS).getPixelBounds(context, 0, 0);
+			bandTop = Math.min(bandTop, band.y);
+			bandBottom = Math.max(bandBottom, band.y + band.height);
+			inkTop = Math.min(inkTop, ink.y);
+			inkBottom = Math.max(inkBottom, ink.y + ink.height);
 		}
 	}
 
