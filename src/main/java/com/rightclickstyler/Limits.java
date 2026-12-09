@@ -54,6 +54,11 @@ final class Limits
 		return clamp(config.textOffsetX(), MIN_TEXT_OFFSET_X, MAX_TEXT_OFFSET_X);
 	}
 
+	static int tooltipFontSize(RightClickStylerConfig config)
+	{
+		return clamp(config.tooltipFontSize(), MIN_FONT_SIZE, MAX_FONT_SIZE);
+	}
+
 	static int baselineNudge(RightClickStylerConfig config)
 	{
 		return clamp(config.baselineNudge(), MIN_BASELINE_NUDGE, MAX_BASELINE_NUDGE);

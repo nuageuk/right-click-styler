@@ -35,6 +35,8 @@ public interface RightClickStylerConfig extends Config
 	String KEY_SHOW_HIT_ROWS = "showHitRows";
 	String KEY_SHOW_SIDEBAR_BUTTON = "showSidebarButton";
 	String KEY_THEME_MOUSE_TOOLTIPS = "themeMouseTooltips";
+	String KEY_TOOLTIP_FONT = "tooltipFont";
+	String KEY_TOOLTIP_FONT_SIZE = "tooltipFontSize";
 
 	@ConfigItem(
 		keyName = KEY_SHOW_SIDEBAR_BUTTON,
@@ -50,6 +52,18 @@ public interface RightClickStylerConfig extends Config
 	default boolean themeMouseTooltips()
 	{
 		return true;
+	}
+
+	@ConfigItem(keyName = KEY_TOOLTIP_FONT, name = "", description = "", hidden = true)
+	default TooltipFont tooltipFont()
+	{
+		return TooltipFont.SAME_AS_MENU;
+	}
+
+	@ConfigItem(keyName = KEY_TOOLTIP_FONT_SIZE, name = "", description = "", hidden = true)
+	default int tooltipFontSize()
+	{
+		return 12;
 	}
 
 	@ConfigItem(keyName = KEY_ACTIVE_THEME,name = "", description = "", hidden = true)
