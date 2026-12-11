@@ -153,11 +153,14 @@ Combat-level mode takes precedence over target mode for the level portion. For e
 
 ## Tooltips
 
-![The Tooltips section with Theme Mouse Tooltips enabled](images/settings/09-tooltips.png)
+![The Tooltips section with Theme Mouse Tooltips, Font and Font size](images/settings/09-tooltips.png)
 
 **Theme Mouse Tooltips** styles the tooltip from RuneLite's **Mouse Tooltips** plugin, which must be enabled. It is on by default and follows the active theme, including unsaved edits. Other tooltips are left unstyled.
 
-It is a single setting for the whole RuneLite profile. It is not saved with individual themes or included in theme exports.
+- **Font**: **Same as menu** (the default) follows the active theme's font and size. **Regular**, **Small**, **Bold**, **Sans** or **Serif** use that font for mouse tooltips only; menus keep the theme's font. A chosen font also applies to highlighted actions, which keep their colour but are not bolded.
+- **Font size**: 11 to 13, available when **Sans** or **Serif** is chosen. The default is 12.
+
+These settings apply to the whole RuneLite profile. They are not saved with individual themes or included in theme exports.
 
 ![A themed Attack Guard mouse tooltip in game, with custom action, target and combat-level colours](images/styled-tooltip.png)
 
@@ -165,12 +168,12 @@ These settings affect mouse tooltips:
 
 - **Colours**: Background, Border and Option text. Accent, Hover, Header and Header text are not used.
 - **Style**: Corner radius, Background opacity and Border.
-- **Text**: Font, Font size (Sans and Serif only) and Text shadow.
-- **Action highlights**: Enabled, Bold and the rules.
+- **Text**: Text shadow, plus Font and Font size (Sans and Serif only) while the tooltip's **Font** is **Same as menu**.
+- **Action highlights**: Enabled, the rules and, while the tooltip's **Font** is **Same as menu**, Bold.
 - **Targets** and **Combat levels**: the selected modes and their colours.
 - **Advanced**: Text offset X and Baseline nudge.
 
-Menu headers, hover opacity, hover styles and drop shadows do not apply to tooltips, and neither does **Show hit rows**. The tooltip's width follows its text. The theme's font and background replace RuneLite's own tooltip font and overlay background colour for this tooltip.
+Menu headers, hover opacity, hover styles and drop shadows do not apply to tooltips, and neither does **Show hit rows**. The tooltip's width follows its text, which is centred vertically; it grows taller only if text or an icon would otherwise be cut off. The tooltip font and the theme's background replace RuneLite's own tooltip font and overlay background colour for this tooltip.
 
 RuneLite still controls where the tooltip appears and when it is shown, including through its own tooltip position and Mouse Tooltips settings.
 
@@ -201,9 +204,9 @@ If a theme disappears after a profile switch, switch back to the profile where i
 
 Use **Show sidebar button** to hide or restore the Right Click Styler sidebar button. It is enabled by default. If the button is missing, open Right Click Styler in RuneLite's normal configuration panel and enable this setting. **Back** returns to RuneLite's plugin list.
 
-The **Reset** button shown here restores Right Click Styler's configuration defaults, selects Classic, restores the sidebar button and turns mouse tooltip theming on. Saved custom themes are preserved.
+The **Reset** button shown here restores Right Click Styler's configuration defaults, selects Classic, restores the sidebar button, turns mouse tooltip theming on and sets the tooltip font back to **Same as menu**. Saved custom themes are preserved.
 
-The sidebar's **Advanced > Reset all settings** also restores visual defaults and Classic while preserving saved custom themes. It also turns mouse tooltip theming on, but does not change sidebar visibility.
+The sidebar's **Advanced > Reset all settings** also restores visual defaults and Classic while preserving saved custom themes. It also turns mouse tooltip theming on and sets the tooltip font back to **Same as menu**, but does not change sidebar visibility.
 
 ## Compatibility and limitations
 
