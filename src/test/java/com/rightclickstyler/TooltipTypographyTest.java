@@ -172,6 +172,9 @@ public class TooltipTypographyTest
 		assertArrayEquals("back to Same as menu", inherited, tooltip(renderer, theme, DEFAULTS, ATTACK));
 		int[] serif = tooltip(renderer, theme, config(TooltipFont.SERIF, 13, true), ATTACK);
 		assertArrayEquals(tooltip(new MenuRenderer(), theme, config(TooltipFont.SERIF, 13, true), ATTACK), serif);
+		// Another explicit font at the same size, on the same theme, is not served from the last one.
+		assertArrayEquals(tooltip(new MenuRenderer(), theme, config(TooltipFont.SANS, 13, true), ATTACK),
+			tooltip(renderer, theme, config(TooltipFont.SANS, 13, true), ATTACK));
 		// A different active theme is picked up while the explicit font stays.
 		Theme other = BuiltInThemes.find("light");
 		assertArrayEquals(tooltip(new MenuRenderer(), other, config(TooltipFont.SERIF, 13, true), ATTACK),

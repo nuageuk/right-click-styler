@@ -158,7 +158,7 @@ public class ReleasedUpgradeCompatibilityTest
 		released.put("baselineNudge", 0);
 		released.put("showHitRows", false);
 		released.put("themeMouseTooltips", true);
-		// Added in v1.3.0. Absent from every earlier profile, so each must default to the old behaviour.
+		// Added in v1.2.1. Absent from every earlier profile, so each must default to the old behaviour.
 		Map<String, Object> expected = new LinkedHashMap<>(released);
 		expected.put("tooltipFont", TooltipFont.SAME_AS_MENU);
 		expected.put("tooltipFontSize", 12);

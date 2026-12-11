@@ -224,6 +224,28 @@ public class MouseTooltipVerticalLayoutTest
 		}
 	}
 
+	@Test
+	public void baselineNudgeStillMovesTheTextWithoutResizingTheBox()
+	{
+		RightClickStylerConfig nudged = new RightClickStylerConfig()
+		{
+			@Override
+			public int baselineNudge()
+			{
+				return 2;
+			}
+		};
+		for (Object[] f : fonts())
+		{
+			Theme theme = theme((FontChoice) f[0], (Integer) f[1], false);
+			Drawn centred = draw(theme, CONFIG, "HEIZ0123", null);
+			Drawn moved = draw(theme, nudged, "HEIZ0123", null);
+			String name = f[0] + "/" + f[1];
+			assertEquals(name, centred.height, moved.height);
+			assertEquals(name, centred.firstInkRow(null) + 2, moved.firstInkRow(null));
+		}
+	}
+
 	/** Compares against the same text drawn unclipped at the baseline the tooltip chose. */
 	private static void assertNotClipped(Theme theme, String text)
 	{

@@ -22,14 +22,14 @@ import org.junit.Assume;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
 
 /**
  * Pixel references captured from the released v1.2.0 renderer: every built-in theme at every
- * font choice, drawn as a menu with its header, a menu without a header, and a mouse tooltip.
- * The menu references must never change, so menu rows and headers stay pixel-identical across
- * releases. The tooltip references are kept to show what a release changes on purpose.
+ * font choice, drawn as a menu with its header and a menu without a header. These must never
+ * change, so menu rows and headers stay pixel-identical across releases. The tooltip is pinned to
+ * v1.2.1, which centred its text on purpose; the v1.2.0 tooltip references are kept to show that.
  *
  * <p>The logical Sans and Serif fonts come from the platform, so their references only apply on
  * a machine whose fingerprint matches the recorded one.
@@ -40,7 +40,8 @@ import static org.junit.Assert.assertTrue;
 public class RenderingReferenceTest
 {
 	private static final String MENU_GOLDEN = "render-reference-menu.txt";
-	private static final String TOOLTIP_GOLDEN = "render-reference-tooltip-v1.2.0.txt";
+	private static final String RELEASED_TOOLTIP_GOLDEN = "render-reference-tooltip-v1.2.0.txt";
+	private static final String TOOLTIP_GOLDEN = "render-reference-tooltip-v1.2.1.txt";
 	private static final RightClickStylerConfig CONFIG = new RightClickStylerConfig() {};
 	private static final Rectangle BOUNDS = new Rectangle(8, 8, 190, 8 + 19 + 15 * 6);
 	private static final List<MenuRenderer.Row> ROWS = Arrays.asList(
@@ -56,24 +57,38 @@ public class RenderingReferenceTest
 	public void menuRenderingMatchesTheReleasedReferences() throws Exception
 	{
 		Map<String, String> actual = menuHashes();
-		if (writeIfRequested(MENU_GOLDEN, actual))
+		if (!writeIfRequested(MENU_GOLDEN, actual))
 		{
-			writeIfRequested(TOOLTIP_GOLDEN, tooltipHashes());
-			return;
+			compare(actual, golden(MENU_GOLDEN));
 		}
-		compare(actual, golden(MENU_GOLDEN));
 	}
 
-	/**
-	 * Documents v1.2.0's tooltip pixels. A release that changes the tooltip on purpose
-	 * regenerates this file; the menu references above must stay untouched.
-	 */
 	@Test
-	public void tooltipReferencesAreCaptured() throws Exception
+	public void tooltipRenderingMatchesTheV121References() throws Exception
 	{
-		Assume.assumeTrue(System.getenv("RCS_WRITE_RENDER_GOLDEN") == null);
-		Map<String, String> reference = golden(TOOLTIP_GOLDEN);
-		assertTrue(reference.size() >= BuiltInThemes.ALL.size() * variants().size());
+		Map<String, String> actual = tooltipHashes();
+		if (!writeIfRequested(TOOLTIP_GOLDEN, actual))
+		{
+			compare(actual, golden(TOOLTIP_GOLDEN));
+		}
+	}
+
+	@Test
+	public void runeScapeFontTooltipsDifferFromV120ByTheCentringFix() throws Exception
+	{
+		Map<String, String> actual = tooltipHashes();
+		Map<String, String> released = golden(RELEASED_TOOLTIP_GOLDEN);
+		int checked = 0;
+		for (Map.Entry<String, String> entry : released.entrySet())
+		{
+			if (entry.getKey().contains("/Regular/") || entry.getKey().contains("/Small/")
+				|| entry.getKey().contains("/Bold/"))
+			{
+				assertNotEquals(entry.getKey(), entry.getValue(), actual.get(entry.getKey()));
+				checked++;
+			}
+		}
+		assertEquals(BuiltInThemes.ALL.size() * 3, checked);
 	}
 
 	static List<Object[]> variants()

@@ -1,6 +1,6 @@
-# Right Click Styler v1.2.0 regression tests
+# Right Click Styler v1.2.1 regression tests
 
-This branch is the v1.2.0 release plus the regression tests. The release build files, production code and version
+This branch is the v1.2.1 release plus the regression tests. The release build files, production code and version
 remain unchanged; the added checks live only in this QA branch.
 
 ## Running the tests
@@ -14,7 +14,7 @@ You need Java 11 and network access to `repo.runelite.net` and Maven Central. Fr
 On Windows, use `gradlew.bat` with the same arguments. Results are written to `build/test-results/test` and
 `build/reports/tests/test/index.html`.
 
-Expected result: **342 tests, 336 passed, 6 skipped, 0 failures, 0 errors.**
+Expected result: **368 tests, 362 passed, 6 skipped, 0 failures, 0 errors.**
 
 The six skips are expected. They are the `imageCache=false` cases of the parameterised `NativeSubmenuCycleTest`
 (five tests) and `cacheOffNeverLooksUp[imageCache=true]`, each skipped by `assumeTrue` because it only applies to the
@@ -38,6 +38,10 @@ The release build itself does not use the init script, so the plugin JAR contain
 - Themes, settings, import/export and upgrades from the released v1.0.0 settings: `ThemeManagerTest`,
   `RightClickStylerPanelTest`, `ReleasedUpgradeCompatibilityTest` (with the in-memory `RuneLiteProfileStore`)
 - Mouse tooltip matching: `MouseTooltipOverlayTest`
+- Mouse tooltip vertical centring, clipping and icons (issue #9): `MouseTooltipVerticalLayoutTest`
+- Independent mouse tooltip font and size (issue #9): `TooltipTypographyTest`
+- Upgrading from v1.1.0 to v1.2.0 data, with fixtures written by the v1.2.0 release: `V120UpgradeCompatibilityTest`
+- Pixel references for menus (unchanged since v1.2.0) and tooltips (v1.2.1): `RenderingReferenceTest`
 - Issue #2 button icons: foreground colours, scaling, copied feedback and rule removal in `RightClickStylerPanelTest`
 - The three final v1.1.0 fixes: `SubmenuDirectionLayoutTest` (right-aligned submenu arrows and text alignment),
   `SqueezedTextSpacingTest` (RuneScape-font spacing in narrowed rows) and `WornItemTargetKindTest` (Custom Item
@@ -47,6 +51,9 @@ The release build itself does not use the init script, so the plugin JAR contain
 
 The fixtures in `src/test/resources/com/rightclickstyler` contain menu geometry, pixel counts and synthetic settings
 only. Settings are tested in memory; the tests never read or write a real RuneLite profile.
+
+Pixel references that use the Sans and Serif fonts depend on the platform's fonts. They were captured on Windows, and
+on a machine with different fonts the tests that check them are skipped, so the skip count there is higher than six.
 
 ## Notes
 

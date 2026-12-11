@@ -36,7 +36,7 @@ Right Click Styler applies the active theme to the tooltip from RuneLite's **Mou
 
 ![A themed Attack Guard mouse tooltip in game, with custom action, target and combat-level colours](docs/images/styled-tooltip.png)
 
-Make sure **Mouse Tooltips** is enabled in RuneLite. Theming is on by default and can be turned off with **Theme Mouse Tooltips** in the sidebar's **Tooltips** section. Other tooltips are left unstyled. See the [settings guide](docs/GUIDE.md#tooltips) for which settings apply.
+Make sure **Mouse Tooltips** is enabled in RuneLite. Theming is on by default and can be turned off with **Theme Mouse Tooltips** in the sidebar's **Tooltips** section. Tooltips use the menu's font unless you choose another **Font** in the same section. Other tooltips are left unstyled. See the [settings guide](docs/GUIDE.md#tooltips) for which settings apply.
 
 ## Installation and setup
 

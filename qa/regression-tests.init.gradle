@@ -4,7 +4,7 @@
 //   ./gradlew -I qa/regression-tests.init.gradle test
 //
 // It adds JUnit 4.12, the RuneLite client and RuneLite's jshell as test-only dependencies,
-// pins every RuneLite artifact to the version the v1.2.0 release was verified
+// pins every RuneLite artifact to the version the v1.2.1 release was verified
 // against (build.gradle's `latest.release` included, as the Plugin Hub packager does), passes
 // the two test switches below, and registers the usual plugin-template `run` task.
 allprojects {

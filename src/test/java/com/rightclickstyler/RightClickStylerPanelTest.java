@@ -264,6 +264,38 @@ public class RightClickStylerPanelTest
 		});
 	}
 
+	@Test
+	public void tooltipFontSizeIsOnlyEnabledForAnExplicitScalableFont() throws Exception
+	{
+		SwingUtilities.invokeAndWait(() ->
+		{
+			TooltipFont[] selected = {TooltipFont.SAME_AS_MENU};
+			RightClickStylerConfig config = new RightClickStylerConfig()
+			{
+				@Override
+				public TooltipFont tooltipFont()
+				{
+					return selected[0];
+				}
+			};
+			ThemeManager themes = new ThemeManager(() -> "[]", (key, value) -> {}, config, new Gson());
+			RightClickStylerPanel panel = new RightClickStylerPanel(
+				new LocalPlayerSnapshot(), themes, config, null, null);
+			// Tooltips is the ninth component added by the panel constructor.
+			JPanel body = (JPanel) ((CollapsibleSection) panel.getComponent(8)).getComponent(1);
+			JComboBox<?> font = (JComboBox<?>) ((JPanel) body.getComponent(1)).getComponent(1);
+			Component size = ((JPanel) body.getComponent(2)).getComponent(1);
+			for (TooltipFont choice : TooltipFont.values())
+			{
+				selected[0] = choice;
+				panel.reloadFromConfig();
+				assertEquals(choice, font.getSelectedItem());
+				assertEquals(choice.name(), choice == TooltipFont.SANS || choice == TooltipFont.SERIF,
+					size.isEnabled());
+			}
+		});
+	}
+
 	private static void assertTargetControls(RightClickStylerPanel panel, boolean enabled,
 		MutableTargetConfig config)
 	{

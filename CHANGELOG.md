@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.2.1] — 2026-12-11
+
+### Added
+
+- **Font** and **Font size** controls under **Tooltips**, so mouse tooltips can use a different font from right-click menus. **Same as menu** is the default. A chosen font also applies to highlighted actions, which keep their colour but are not bolded. ([#9](https://github.com/nuageuk/right-click-styler/issues/9))
+
+### Fixed
+
+- Mouse tooltip text is now centred vertically. With the RuneScape fonts it sat above the middle; Sans and Serif may move by a pixel. ([#9](https://github.com/nuageuk/right-click-styler/issues/9))
+
+### Compatibility
+
+- Existing themes, theme exports, configuration keys and RuneLite profiles are unchanged, and nothing is migrated. Right-click menus look as they did in v1.2.0.
+- The new tooltip settings belong to the RuneLite profile. They are not saved with themes or included in theme exports.
+- Returning to v1.2.0 keeps every theme. It ignores the two new settings and its resets do not clear them, so they apply again after updating.
+
+### Known limitations
+
+- Tooltip centring has not yet been confirmed on macOS or Linux.
+
 ## [1.2.0] — 2026-12-06
 
 ### Added
